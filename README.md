@@ -12,7 +12,7 @@ It runs focus → break four times, with a long break in place of the fourth bre
 Focus 2/4  [██████████░░░░░░░░░░]  12:34 left
 ```
 
-- The terminal bell rings at each phase switch.
+- The terminal bell rings and, in terminals that support OSC 9 (iTerm2, Ghostty, kitty, WezTerm), a notification pops up at each phase switch.
 - Ctrl-Z pauses, `fg` resumes.
 - Ctrl-C quits and prints `Completed N focus session(s).`
 

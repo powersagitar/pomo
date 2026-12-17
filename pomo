@@ -18,7 +18,7 @@ run_phase() {
     printf '\r%s  %s  %s left\033[K' "$1" "$(bar $((total - r)) "$total")" "$(mmss "$r")"
     sleep 1
   done
-  printf '\a'
+  printf '\a\033]9;%s done\033\\' "$1"
 }
 
 main() {

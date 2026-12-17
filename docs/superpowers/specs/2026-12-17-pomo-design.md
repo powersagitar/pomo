@@ -5,7 +5,7 @@ A personal terminal Pomodoro timer: start it once, leave it running, it tells yo
 
 ## Goals / non-goals
 - Goals: focus sessions, short and long breaks, a live progress bar, near-zero footprint.
-- Non-goals: config files, history/stats, desktop notifications, pause/skip keys.
+- Non-goals: config files, history/stats, pause/skip keys.
 - Anti-goal: dependencies, build steps, or anything that makes it heavier than a script.
 
 ## Approaches
@@ -16,7 +16,7 @@ A personal terminal Pomodoro timer: start it once, leave it running, it tells yo
 ## Design
 - `pomo [focus] [break] [long]` — minutes, defaults 25 / 5 / 15.
 - Runs the full cycle: focus → break, four times, then a long break; repeats until Ctrl-C.
-- Auto-advances between phases; rings the terminal bell at each switch.
+- Auto-advances between phases; rings the terminal bell and sends an OSC 9 notification at each switch.
 - One line redrawn in place:
   ```
   Focus 2/4  [██████████░░░░░░░░░░]  12:34 left

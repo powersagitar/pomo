@@ -20,5 +20,5 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Constraints
 
 - Must run on macOS stock bash 3.2: no associative arrays, `${var^}`, or `mapfile`. Brace variables next to multibyte characters (`"${s}█"`, not `"$s█"`), or bash 3.2 mangles them.
-- Keep it minimal: config files, history/stats, desktop notifications, and pause/skip keys are explicit non-goals (`docs/superpowers/specs/2026-12-17-pomo-design.md`).
+- Keep it minimal: config files, history/stats, and pause/skip keys are explicit non-goals (`docs/superpowers/specs/2026-12-17-pomo-design.md`).
 - Status line format is fixed: `Focus 2/4  [██████████░░░░░░░░░░]  12:34 left` (no emoji, 20-cell bar).

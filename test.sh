@@ -18,6 +18,7 @@ eq "$(./pomo 0 2>&1)" "usage: pomo [focus] [break] [long]  (whole minutes > 0)" 
 out=$(POMO_SECONDS=1 ./pomo 1 1 1 & pid=$!; sleep 2.5; kill -TERM $pid; wait $pid)
 case "$out" in *"Focus 1/4"*"Break 1/4"*"Focus 2/4"*) ;; *) eq "$out" phases e2e_phases;; esac
 case "$out" in *$'\a'*) ;; *) eq nobell bell e2e_bell;; esac
+case "$out" in *$'\033]9;Focus 1/4 done'*) ;; *) eq nonotify notify e2e_notify;; esac
 eq "$(printf '%s' "$out" | tail -n1)" "Completed 1 focus session(s)." e2e_summary
 
 [ $fail = 0 ] && echo ok
